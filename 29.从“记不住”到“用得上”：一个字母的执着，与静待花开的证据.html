@@ -205,6 +205,61 @@
             border-top: 1px dashed #ddd;
             margin: 15px 0;
         }
+
+        /* ===== 动态插图背景 · 花会开，因为他一直在扎根 ===== */
+        .mom-heart-illustrated {
+            position: relative;
+            overflow: hidden;
+        }
+        .mom-heart-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            opacity: .38;
+            pointer-events: none;
+        }
+        .mom-heart-bg svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        .mom-heart-illustrated .mom-heart-title,
+        .mom-heart-illustrated .mom-text {
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes g-cycle  { 0%{opacity:0} 5%{opacity:1} 93%{opacity:1} 100%{opacity:0} }
+        @keyframes g-root   { 0%,10%{stroke-dashoffset:100} 34%,100%{stroke-dashoffset:0} }
+        @keyframes g-stem   { 0%,24%{transform:scaleY(0)} 48%,100%{transform:scaleY(1)} }
+        @keyframes g-leaf   { 0%,44%{transform:scale(0);opacity:0} 62%,100%{transform:scale(1);opacity:1} }
+        @keyframes g-flower { 0%,50%{transform:scale(0);opacity:0} 86%,100%{transform:scale(1);opacity:1} }
+        @keyframes g-seed   { 0%,8%{opacity:1;transform:scale(1)} 18%,100%{opacity:0;transform:scale(.3)} }
+        @keyframes g-spark  { 0%,62%{opacity:0;transform:translateY(6px)} 78%{opacity:.9} 100%{opacity:0;transform:translateY(-26px)} }
+        @keyframes g-sun    { 0%,100%{opacity:.6} 50%{opacity:.95} }
+
+        .g-cycle  { animation: g-cycle 15s ease-in-out infinite; }
+        .g-root   { stroke-dasharray: 100; stroke-dashoffset: 100; animation: g-root 15s ease-in-out infinite; }
+        .g-stem   { transform-box: fill-box; transform-origin: bottom center; animation: g-stem 15s ease-out infinite; }
+        .g-leaf   { transform-box: fill-box; transform-origin: center; animation: g-leaf 15s ease-out infinite; }
+        .g-leaf.b { animation-delay: .8s; }
+        .g-leaf.c { animation-delay: 1.7s; }
+        .g-flower { transform-box: fill-box; transform-origin: center; animation: g-flower 15s ease-in-out infinite; }
+        .g-seed   { transform-box: fill-box; transform-origin: center; animation: g-seed 15s ease-in-out infinite; }
+        .g-spark  { animation: g-spark 15s ease-out infinite; }
+        .g-spark.b{ animation-delay: 2s; }
+        .g-spark.c{ animation-delay: 4s; }
+        .g-spark.d{ animation-delay: 5.7s; }
+        .g-sun    { animation: g-sun 6s ease-in-out infinite; }
+
+        @media print {
+            .g-cycle,.g-stem,.g-leaf,.g-flower,.g-seed,.g-spark,.g-sun { animation: none !important; }
+            .g-cycle { opacity: 1 !important; }
+            .g-root  { stroke-dashoffset: 0 !important; animation: none !important; }
+            .g-stem  { transform: scaleY(1) !important; }
+            .g-leaf,.g-flower { transform: none !important; opacity: 1 !important; }
+            .g-seed,.g-spark { opacity: 0 !important; }
+        }
     </style>
 </head>
 <body>
@@ -319,7 +374,116 @@
         </div>
 
         <!-- 妈妈心语 -->
-        <div class="mom-heart">
+        <div class="mom-heart mom-heart-illustrated">
+            <div class="mom-heart-bg">
+<svg preserveAspectRatio="xMidYMid meet" viewBox="0 0 660 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="种子扎根、破土、抽叶、开花的过程">
+                <defs>
+                    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#f7fcf9"/>
+                        <stop offset="100%" stop-color="#eef7f1"/>
+                    </linearGradient>
+                    <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#d9c6ad" stop-opacity=".55"/>
+                        <stop offset="100%" stop-color="#c9b196" stop-opacity="0"/>
+                    </linearGradient>
+                    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#f9e79f" stop-opacity=".85"/>
+                        <stop offset="100%" stop-color="#f9e79f" stop-opacity="0"/>
+                    </radialGradient>
+                    <radialGradient id="petal" cx="50%" cy="30%" r="70%">
+                        <stop offset="0%" stop-color="#ffe6a8"/>
+                        <stop offset="60%" stop-color="#f5b041"/>
+                        <stop offset="100%" stop-color="#e67e22"/>
+                    </radialGradient>
+                    <radialGradient id="core" cx="40%" cy="35%" r="65%">
+                        <stop offset="0%" stop-color="#fff3b0"/>
+                        <stop offset="100%" stop-color="#e1a300"/>
+                    </radialGradient>
+                </defs>
+
+                <!-- 天空 -->
+                <rect x="0" y="0" width="660" height="216" fill="url(#sky)" style="display:none"/>
+                <g class="g-sun" style="display:none">
+                    <circle cx="556" cy="58" r="52" fill="url(#halo)"/>
+                    <circle cx="556" cy="58" r="26" fill="#f7dc6f"/>
+                </g>
+                <!-- 云 -->
+                <g fill="#ffffff" opacity=".72" style="display:none">
+                    <ellipse cx="120" cy="58" rx="34" ry="11"/>
+                    <ellipse cx="146" cy="52" rx="24" ry="13"/>
+                    <ellipse cx="98" cy="51" rx="20" ry="12"/>
+                    <ellipse cx="470" cy="112" rx="26" ry="8"/>
+                    <ellipse cx="488" cy="108" rx="17" ry="10"/>
+                </g>
+
+                <!-- 土壤 -->
+                <rect x="0" y="216" width="660" height="124" fill="url(#soil)" style="display:none"/>
+                <line x1="0" y1="216" x2="660" y2="216" stroke="#c2a582" stroke-width="2" stroke-opacity=".6" style="display:none"/>
+                <g fill="#8d7355" opacity=".22" style="display:none">
+                    <circle cx="70" cy="250" r="2"/><circle cx="130" cy="290" r="2.5"/><circle cx="210" cy="238" r="1.8"/>
+                    <circle cx="500" cy="262" r="2.2"/><circle cx="580" cy="300" r="2"/><circle cx="620" cy="240" r="1.8"/>
+                    <circle cx="430" cy="312" r="2.4"/><circle cx="260" cy="320" r="2"/>
+                </g>
+
+                <!-- 地下：根系（逐条生长） -->
+                <g transform="translate(200,0)"><g class="g-cycle" fill="none" stroke="#e8d3b8" stroke-width="3.4" stroke-linecap="round">
+                    <path class="g-root" pathLength="100" d="M330,214 C330,250 334,292 330,332"/>
+                    <path class="g-root" pathLength="100" style="animation-delay:.7s" d="M330,240 C306,252 284,272 266,300"/>
+                    <path class="g-root" pathLength="100" style="animation-delay:1.3s" d="M330,256 C356,268 378,290 396,314"/>
+                    <path class="g-root" pathLength="100" style="animation-delay:3.3s" d="M330,278 C312,296 300,314 290,336"/>
+                    <path class="g-root" pathLength="100" style="animation-delay:2.7s" d="M331,292 C352,306 366,322 376,338"/>
+                    <path class="g-root" pathLength="100" style="animation-delay:3.3s" stroke-width="2" d="M268,298 C256,304 248,312 242,322"/>
+                    <path class="g-root" pathLength="100" style="animation-delay:3.8s" stroke-width="2" d="M394,312 C406,318 414,326 420,334"/>
+                </g></g>
+
+                <!-- 种子（随后隐去） -->
+                <g transform="translate(200,0)"><g class="g-seed">
+                    <ellipse cx="330" cy="208" rx="9" ry="6" fill="#7d5a3c"/>
+                    <ellipse cx="327" cy="206" rx="3" ry="2" fill="#a9815b"/>
+                </g></g>
+
+                <!-- 地上：茎、叶、花 -->
+                <g transform="translate(200,0)"><g class="g-cycle">
+                    <!-- 茎 -->
+                    <path class="g-stem" d="M330,214 C326,178 334,142 330,104" fill="none" stroke="#27ae60" stroke-width="5" stroke-linecap="round"/>
+
+                    <!-- 叶片 -->
+                    <g class="g-leaf">
+                        <path d="M330,176 C300,170 286,150 292,136 C312,138 330,156 330,176 Z" fill="#2ecc71"/>
+                        <path d="M330,176 C300,170 286,150 292,136" fill="none" stroke="#1e8449" stroke-width="1.4"/>
+                    </g>
+                    <g class="g-leaf b">
+                        <path d="M332,148 C362,142 376,122 370,108 C350,110 332,128 332,148 Z" fill="#2ecc71"/>
+                        <path d="M332,148 C362,142 376,122 370,108" fill="none" stroke="#1e8449" stroke-width="1.4"/>
+                    </g>
+                    <g class="g-leaf c">
+                        <path d="M330,128 C306,124 296,110 300,98 C314,100 330,112 330,128 Z" fill="#27ae60"/>
+                    </g>
+
+                    <!-- 花朵 -->
+                    <g class="g-flower">
+                        <g transform="translate(330,92)">
+                            <ellipse cx="0" cy="-22" rx="11" ry="19" fill="url(#petal)"/>
+                            <ellipse cx="0" cy="-22" rx="11" ry="19" fill="url(#petal)" transform="rotate(60)"/>
+                            <ellipse cx="0" cy="-22" rx="11" ry="19" fill="url(#petal)" transform="rotate(120)"/>
+                            <ellipse cx="0" cy="-22" rx="11" ry="19" fill="url(#petal)" transform="rotate(180)"/>
+                            <ellipse cx="0" cy="-22" rx="11" ry="19" fill="url(#petal)" transform="rotate(240)"/>
+                            <ellipse cx="0" cy="-22" rx="11" ry="19" fill="url(#petal)" transform="rotate(300)"/>
+                            <circle cx="0" cy="0" r="12" fill="url(#core)"/>
+                            <circle cx="-3" cy="-3" r="1.6" fill="#b8860b"/><circle cx="4" cy="1" r="1.6" fill="#b8860b"/><circle cx="0" cy="5" r="1.6" fill="#b8860b"/>
+                        </g>
+                    </g>
+
+                    <!-- 上升的光点 -->
+                    <g fill="#f7dc6f">
+                        <circle class="g-spark" cx="288" cy="150" r="3"/>
+                        <circle class="g-spark b" cx="372" cy="132" r="2.6"/>
+                        <circle class="g-spark c" cx="300" cy="96" r="2.2"/>
+                        <circle class="g-spark d" cx="362" cy="76" r="3"/>
+                    </g>
+                </g></g>
+            </svg>
+            </div>
             <div class="mom-heart-title">💖 【给儿子的成长寄语】：花会开，因为他一直在扎根</div>
             <div class="mom-text">
                 亲爱的儿子：<br><br>
