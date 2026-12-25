@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>郑承刚思想成长手册 - 兴趣与探索篇</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 0;
+        }
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", "SimSun", sans-serif;
+            color: #333;
+            line-height: 1.8;
+            margin: 0;
+            padding: 20px 0;
+            background-color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        .page-border {
+            width: 210mm;
+            min-height: 297mm;
+            box-sizing: border-box;
+            margin: 0 auto;
+            border: 3px dashed #2980b9; /* 沉静蓝：探索、好奇、一起开机 */
+            padding: 25px;
+            position: relative;
+            background: #ffffff radial-gradient(circle at 10px 10px, transparent 0, transparent 9px, #f4f9fd 9px, #f4f9fd 10px, transparent 10px);
+            background-size: 20px 20px;
+        }
+
+        .title {
+            text-align: center;
+            font-size: 21px;
+            color: #2c3e50;
+            margin-top: 0;
+            margin-bottom: 5px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        .subtitle {
+            text-align: center;
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-bottom: 22px;
+        }
+
+        .meta-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            border: 1px dashed #2980b9;
+            background-color: #eaf4fb;
+        }
+        .meta-table td {
+            padding: 10px 15px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .event-section {
+            font-size: 14px;
+            background-color: #fff;
+            padding: 8px 5px;
+            margin-bottom: 15px;
+            border-left: 4px solid #2980b9;
+            padding-left: 12px;
+            text-align: justify;
+        }
+
+        .highlight-blue {
+            background-color: #d6eaf8;
+            color: #1b4f72;
+            padding: 2px 6px;
+            font-weight: bold;
+            border-radius: 3px;
+        }
+
+        .scene-label {
+            font-size: 14px;
+            font-weight: bold;
+            color: #1b4f72;
+            margin: 18px 0 8px 0;
+            padding-left: 10px;
+            border-left: 3px solid #2980b9;
+        }
+
+        .dialogue-section {
+            background-color: #ffffff;
+            padding: 10px 5px;
+            margin-bottom: 20px;
+        }
+        .dialogue-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .avatar-box {
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+        .avatar-img {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+            display: block;
+        }
+        .dialogue-text {
+            font-size: 15px;
+            background: #f8f9fa;
+            padding: 8px 12px;
+            border-radius: 4px;
+            border-left: 3px solid #bdc3c7;
+            flex-grow: 1;
+        }
+        .row-mom .dialogue-text {
+            background: #eaf4fb;
+            border-left-color: #2980b9;
+        }
+        .row-child .dialogue-text {
+            background: #f0f4f8;
+            border-left-color: #34495e;
+        }
+
+        .code-chip {
+            font-family: Consolas, "Courier New", monospace;
+            background: #2c3e50;
+            color: #f4d03f;
+            padding: 2px 7px;
+            border-radius: 4px;
+            font-size: 13.5px;
+            font-weight: bold;
+            letter-spacing: .5px;
+        }
+
+        .misread-box {
+            background: linear-gradient(135deg, #fef9e7 0%, #fdf2e9 100%);
+            border: 1px dashed #f0b27a;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 16px;
+            font-size: 13.5px;
+            color: #7e5109;
+            line-height: 1.75;
+        }
+        .misread-box b { color: #a04000; }
+        .misread-title {
+            font-weight: bold;
+            color: #d35400;
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .notebook-note {
+            background-color: #edf2f7;
+            border: 1px dashed #34495e;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        .note-title {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-top: 0;
+            margin-bottom: 8px;
+            font-size: 14.5px;
+        }
+
+        .mom-question {
+            background: linear-gradient(135deg, #fef9e7 0%, #fdf2e9 100%);
+            border: 1px solid #f5cba7;
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .mom-question-text {
+            font-size: 15.5px;
+            color: #a04000;
+            font-weight: bold;
+            line-height: 1.7;
+        }
+        .mom-question-caption {
+            font-size: 12.5px;
+            color: #b9770e;
+            margin-top: 8px;
+        }
+
+        .mom-heart {
+            background-color: #fffaf0;
+            border: 1px solid #ffe4b5;
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 20px;
+        }
+        .mom-heart-title {
+            font-weight: bold;
+            color: #d35400;
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+        .mom-text {
+            font-size: 14.5px;
+            color: #5d4037;
+            text-align: justify;
+            line-height: 1.8;
+        }
+
+        .interactive-box {
+            border: 2px dashed #bdc3c7;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+            background-color: #fafafa;
+            min-height: 80px;
+        }
+        .interactive-title {
+            font-size: 13.5px;
+            color: #7f8c8d;
+            font-weight: bold;
+            margin-top: 0;
+            margin-bottom: 8px;
+        }
+        .divider {
+            border: none;
+            border-top: 1px dashed #ddd;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-border">
+        <!-- 核心大标题与副标题 -->
+        <div class="title">💻 口袋里的 msconfig：从“求你教教我”开始，一起学就好 🧭</div>
+        <div class="subtitle">郑承刚思想成长手册 · 兴趣与探索篇（ Chapter 30 ）</div>
+
+        <!-- 元数据表格 -->
+        <table class="meta-table">
+            <tr>
+                <td width="50%">⏰ <b>【时间】：</b>2026年12月24日 · 放学后的夜晚</td>
+                <td width="50%">🌍 <b>【地点】：</b>一通兴致勃勃的视频连线</td>
+            </tr>
+            <tr>
+                <td width="50%">📱 <b>【情境】：</b>翻遍口袋掏出的不是鸡腿，是一张写着 <span class="code-chip">msconfig</span> 的小纸条</td>
+                <td width="50%">📍 <b>【记录人】：</b>决定“一起学、不求成就”的妈妈</td>
+            </tr>
+        </table>
+
+        <!-- 触发事件 -->
+        <div class="event-section">
+            <strong>🧭 【触发事件】：</strong><br>
+            2026年12月24日晚，你放学后兴致勃勃地打视频给我。屏幕那头，你翻遍了各个口袋，我满心以为你会像小视频里那样，掏出一个鸡腿或者什么好吃的递给我——<span class="highlight-blue">曾一度感动</span>。结果你掏出一张手指大的小纸条，我又以为是你收到的情书；等你把纸条铺平，上面歪歪扭扭写着几个英文字母：<span class="code-chip">msconfig</span>。两场温柔的脑补落了空，却意外撞见了一个更珍贵的东西：<span class="highlight-blue">你第一次主动说“求你教教我”</span>。
+        </div>
+
+        <hr class="divider">
+
+        <!-- 场景一 -->
+        <div class="scene-label">🎬 场景一：视频里的两场“以为”</div>
+        <div class="misread-box">
+            <div class="misread-title">😄 妈妈的两场脑补</div>
+            <b>第一场：</b>看你低头翻遍各个口袋，以为要像小视频里那样，从口袋里掏出一个鸡腿或好吃的给我 → <b>结果是一张手指大的小纸条</b>。<br>
+            <b>第二场：</b>看见那张被郑重掏出来的小纸条，以为是收到的情书 → <b>铺平一看，歪歪扭扭几个英文字母：<span class="code-chip">msconfig</span></b>。
+        </div>
+
+        <!-- 场景二 -->
+        <div class="scene-label">⌨️ 场景二：“妈，我发现电脑的一个漏洞”</div>
+        <div class="dialogue-section">
+
+            <div class="dialogue-row row-child">
+                <div class="avatar-box">
+                    <img class="avatar-img" src="chenggang.png" alt="承刚">
+                </div>
+                <div class="dialogue-text">“妈，我发现电脑的一个漏洞，在键盘上同时按 windows 键 + R，然后输入 <span class="code-chip">msconfig</span>，然后就可以黑电脑。” <i>（举着那张小纸条，一脸发现的得意）</i></div>
+            </div>
+
+            <div class="dialogue-row row-mom">
+                <div class="avatar-box">
+                    <img class="avatar-img" src="mom.jpg" alt="妈妈">
+                </div>
+                <div class="dialogue-text">“你怎么知道的？”</div>
+            </div>
+
+            <div class="dialogue-row row-child">
+                <div class="avatar-box">
+                    <img class="avatar-img" src="chenggang.png" alt="承刚">
+                </div>
+                <div class="dialogue-text">“<span class="highlight-blue">看同学打的，我就记下来了</span>。你再告诉我几个指令吧。”</div>
+            </div>
+
+            <div class="dialogue-row row-mom">
+                <div class="avatar-box">
+                    <img class="avatar-img" src="mom.jpg" alt="妈妈">
+                </div>
+                <div class="dialogue-text">“你有兴趣？”</div>
+            </div>
+
+            <div class="dialogue-row row-child">
+                <div class="avatar-box">
+                    <img class="avatar-img" src="chenggang.png" alt="承刚">
+                </div>
+                <div class="dialogue-text">“是的，<span class="highlight-blue">求你教教我</span>。”</div>
+            </div>
+
+            <div class="dialogue-row row-mom">
+                <div class="avatar-box">
+                    <img class="avatar-img" src="mom.jpg" alt="妈妈">
+                </div>
+                <div class="dialogue-text">“<span class="highlight-blue">好不容易看到一点你感兴趣的玩意儿</span>，好吧，我整理给你。”</div>
+            </div>
+
+        </div>
+
+        <!-- 观察笔记 -->
+        <div class="notebook-note">
+            <div class="note-title">💡 【妈妈的架构师注解 · 一张小纸条里的学习机制】</div>
+            <div style="font-size: 13.5px; color: #34495e; text-align: justify; line-height: 1.6;">
+                1. <b>兴趣是最强的编码器：</b> 课本上的单词要反复背，可同学随手打了一遍 <b>msconfig</b>，你看一眼就记在纸条上，一路带回家。不是记性忽然变好了，是<b>“这东西对我有用、很好玩”把注意力瞬间锁定了</b>。那一手歪歪扭扭的字母，比工整的抄写更能说明学习真的发生过。<br>
+                2. <b>从“看别人打”到“求你教教我”：</b> 记下指令是观察，开口要“再告诉我几个指令”是<b>主动发起学习</b>。这一句“求你教教我”，比任何一次催作业都更有分量——它不需要任何人推，动力是从你自己身体里长出来的。<br>
+                3. <b>好奇心要配一份边界感：</b> 你把它叫作“黑电脑的漏洞”，妈妈听见的是一颗想弄明白系统怎么运转的心。接下来第一堂课，除了指令怎么用，我们还要一起聊清楚：<b>能做什么，和不该拿别人的电脑做什么</b>。会开门的人，也得知道哪扇门不能推——技术感和分寸感，本来就该一起长。
+            </div>
+        </div>
+
+        <!-- 妈妈的自问 -->
+        <div class="mom-question">
+            <div class="mom-question-text">“兴趣不管什么时候开始都不晚——那我该怎么陪，才不把它陪没了？”</div>
+            <div class="mom-question-caption">—— 妈妈看着屏幕里那张开心的笑脸，在心里这样问自己</div>
+        </div>
+
+        <!-- 妈妈心语 -->
+        <div class="mom-heart">
+            <div class="mom-heart-title">💖 【给儿子的成长寄语】：不以成就为目标，以“一起学”为起点</div>
+            <div class="mom-text">
+                亲爱的儿子：<br><br>
+                平安夜这晚，妈妈先是错把你的口袋当成了一个藏鸡腿的魔法袋，又错把那张小纸条当成了情书。等你把 <b>msconfig</b> 摊开在屏幕前，妈妈忽然有点想笑，也有点想认真记下这一刻——<b>原来你眼睛亮起来的样子，是藏不住的</b>。<br><br>
+                你说“看同学打的，我就记下来了”，又说“是的，求你教教我”。妈妈等这句话，等了挺久。以前要陪你读书、写作业，常常是我推一步你走一步；这一回不一样，是你自己跑来敲门，还顺手递给妈妈一张纸条。<b>兴趣不用等谁批准，它来了，就该接住。</b><br><br>
+                所以妈妈答应整理给你，也想把话说在前头：<b>我不是来教你“成才”的，我是来跟你一起学的。</b>这一块电脑知识，妈妈其实也缺，好多指令我也得边查边试。我们不用定什么目标，不用比谁学得快、更不用想着将来要做出什么成绩——就一起把一个个“咦，这个键按下去会怎样”弄明白就好。<br><br>
+                上一次妈妈写下“静待不是干等，是看见你正在扎根”；这一次，妈妈想补一句：<b>陪，也不是盯着你长，是蹲下来，和你一起看那颗种子往哪儿冒芽。</b><br><br>
+                你肯把好奇掏出来给妈妈看，妈妈就肯陪你一路把它试下去。从这张手指大的纸条开始，挺好的。
+            </div>
+        </div>
+
+        <!-- 互动留白 -->
+        <div class="interactive-box">
+            <div class="interactive-title">🎨 【少年签名与心语留白】</div>
+            <div style="font-size: 12.5px; color: #95a5a6; font-style: italic;">
+                📝 儿子，写下你最想弄明白的下一个电脑指令（或者任何一件“咦，这是怎么做到的”），还有你和妈妈一起试出来的第一条结果。这张小纸条，值得留着。
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
